@@ -1,13 +1,13 @@
-<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Strata 本地部署：模型 × 配置 兼容性、速度与能力评分报告 | 镜中的幽灵小站</title><meta name="author" content="镜中的幽灵"><meta name="copyright" content="镜中的幽灵"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="引擎基线 Niko1221&#x2F;Strata v0.2.21（engine 0.1.67，2026-11-25） · 覆盖 4 个模型族 &#x2F; 20 个量化包 × 13 档硬件配置 · 数据截止 2026-11-25  Strata 能不能跑某个模型、跑起来多快、跑出来的东西够不够聪明，是三个独立的问题，混在一起看很容易选错量化档。下面把它们拆成三张可筛选的表：①兼容性矩阵（配置能不能跑）②速度表（跑起">
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Strata 本地部署：模型 × 配置 兼容性、速度与能力评分报告 | 镜中的幽灵小站</title><meta name="author" content="镜中的幽灵"><meta name="copyright" content="镜中的幽灵"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="引擎基线 Niko1221&#x2F;Strata v0.2.21（engine 0.1.67，2026-11-25）；Qwen4 部分基于 v0.2.26–v0.2.28（q4-lite 0.1.74，2026-12-04 起） · 覆盖 5 个模型族 &#x2F; 24 个量化包 &#x2F; 70 条配置记录 · 数据截止 2026-12-07  Strata 能不能跑某个模型、跑起来多快、跑出来的东西够不够聪明，是三个">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Strata 本地部署：模型 × 配置 兼容性、速度与能力评分报告">
 <meta property="og:url" content="https://mirror-ghost.netlify.app/2026/11/25/Strata%E6%A8%A1%E5%9E%8B%E4%B8%8E%E9%85%8D%E7%BD%AE%E8%AF%84%E5%88%86%E6%8A%A5%E5%91%8A/index.html">
 <meta property="og:site_name" content="镜中的幽灵小站">
-<meta property="og:description" content="引擎基线 Niko1221&#x2F;Strata v0.2.21（engine 0.1.67，2026-11-25） · 覆盖 4 个模型族 &#x2F; 20 个量化包 × 13 档硬件配置 · 数据截止 2026-11-25  Strata 能不能跑某个模型、跑起来多快、跑出来的东西够不够聪明，是三个独立的问题，混在一起看很容易选错量化档。下面把它们拆成三张可筛选的表：①兼容性矩阵（配置能不能跑）②速度表（跑起">
+<meta property="og:description" content="引擎基线 Niko1221&#x2F;Strata v0.2.21（engine 0.1.67，2026-11-25）；Qwen4 部分基于 v0.2.26–v0.2.28（q4-lite 0.1.74，2026-12-04 起） · 覆盖 5 个模型族 &#x2F; 24 个量化包 &#x2F; 70 条配置记录 · 数据截止 2026-12-07  Strata 能不能跑某个模型、跑起来多快、跑出来的东西够不够聪明，是三个">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://mirror-ghost.netlify.app/images/header.jpg">
 <meta property="article:published_time" content="2026-11-25T02:45:00.000Z">
-<meta property="article:modified_time" content="2026-11-25T03:02:14.203Z">
+<meta property="article:modified_time" content="2026-12-07T03:04:43.010Z">
 <meta property="article:author" content="镜中的幽灵">
 <meta property="article:tag" content="LLM">
 <meta property="article:tag" content="Strata">
@@ -22,7 +22,7 @@
   "url": "https://mirror-ghost.netlify.app/2026/11/25/Strata%E6%A8%A1%E5%9E%8B%E4%B8%8E%E9%85%8D%E7%BD%AE%E8%AF%84%E5%88%86%E6%8A%A5%E5%91%8A/",
   "image": "https://mirror-ghost.netlify.app/images/header.jpg",
   "datePublished": "2026-11-25T02:45:00.000Z",
-  "dateModified": "2026-11-25T03:02:14.203Z",
+  "dateModified": "2026-12-07T03:04:43.010Z",
   "author": [
     {
       "@type": "Person",
@@ -163,17 +163,17 @@
   isHighlightShrink: false,
   isToc: false,
   pageType: 'post'
-}</script><link rel="stylesheet" href="/css/strata-report.css"><meta name="generator" content="Hexo 8.1.0"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/images/header.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">19</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">19</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">4</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">镜中的幽灵小站</span></a><a class="nav-page-title" href="/"><span class="site-name">Strata 本地部署：模型 × 配置 兼容性、速度与能力评分报告</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">Strata 本地部署：模型 × 配置 兼容性、速度与能力评分报告</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-11-25T02:45:00.000Z" title="发表于 2026-11-25 10:45:00">2026-11-25</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-11-25T03:02:14.203Z" title="更新于 2026-11-25 11:02:14">2026-11-25</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/AI/">AI</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout hide-aside" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><div class="sr-meta">引擎基线 <strong>Niko1221/Strata v0.2.21（engine 0.1.67，2026-11-25）</strong> · 覆盖 4 个模型族 / 20 个量化包 × 13 档硬件配置 · 数据截止 2026-11-25</div>
+}</script><link rel="stylesheet" href="/css/strata-report.css"><meta name="generator" content="Hexo 8.1.0"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/images/header.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">19</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">19</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">4</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">镜中的幽灵小站</span></a><a class="nav-page-title" href="/"><span class="site-name">Strata 本地部署：模型 × 配置 兼容性、速度与能力评分报告</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">Strata 本地部署：模型 × 配置 兼容性、速度与能力评分报告</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-11-25T02:45:00.000Z" title="发表于 2026-11-25 10:45:00">2026-11-25</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-07T03:04:43.010Z" title="更新于 2026-12-07 11:04:43">2026-12-07</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/AI/">AI</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout hide-aside" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><div class="sr-meta">引擎基线 <strong>Niko1221/Strata v0.2.21（engine 0.1.67，2026-11-25）</strong>；Qwen4 部分基于 <strong>v0.2.26–v0.2.28（q4-lite 0.1.74，2026-12-04 起）</strong> · 覆盖 5 个模型族 / 24 个量化包 / 70 条配置记录 · 数据截止 2026-12-07</div>
 
 <p>Strata 能不能跑某个模型、跑起来多快、跑出来的东西够不够聪明，是三个独立的问题，混在一起看很容易选错量化档。下面把它们拆成三张可筛选的表：<strong>①兼容性矩阵（配置能不能跑）②速度表（跑起来多快）③能力分（跑出来的东西多聪明）</strong>。三张表都能按显存、内存、模型族、平台组合过滤，图表随筛选联动重算。</p>
 <span id="more"></span>
 
 <div class="sr-kpis">
-  <div class="sr-kpi"><b>4</b><span>当前在支持列表内的模型族</span></div>
+  <div class="sr-kpi"><b>5</b><span>当前在支持列表内的模型族</span></div>
   <div class="sr-kpi"><b>1</b><span>已被移出支持列表（DeepSeek V4.1-Flash）</span></div>
-  <div class="sr-kpi"><b>4 GB</b><span>0.2.20 起的理论显存下限</span></div>
-  <div class="sr-kpi"><b>83.1</b><span>全场最高能力分（Qwen3.8-Flash-Next）</span></div>
-  <div class="sr-kpi"><b>3×</b><span>0.2.21 对 Inkling 长对话的提速幅度</span></div>
+  <div class="sr-kpi"><b>6 GB</b><span>Qwen4-35B-A3B 的最低显存门槛</span></div>
+  <div class="sr-kpi"><b>88.5</b><span>Qwen4-35B-A3B 的最高能力分（Ultra 档）</span></div>
+  <div class="sr-kpi"><b>347</b><span>Qwen4 Compact 在 RTX 5090 上的 tok/s</span></div>
 </div>
 
 <h2 id="一、先明确：Strata-现在到底支持哪些模型"><a href="#一、先明确：Strata-现在到底支持哪些模型" class="headerlink" title="一、先明确：Strata 现在到底支持哪些模型"></a>一、先明确：Strata 现在到底支持哪些模型</h2><p>这是最容易踩坑的一步。<strong>网上大量中文教程还在写「Strata 支持 Qwen3.8 &#x2F; Qwen3.6 &#x2F; DeepSeek-V4.1-Flash 三大模型族」，这已经过时了。</strong></p>
@@ -190,49 +190,60 @@
 </thead>
 <tbody><tr>
 <td><strong>Qwen3.8-Flash-Next</strong></td>
-<td><span class="sr-mono">125B &#x2F; 6B</span></td>
-<td><span class="sr-mono">0.1.x（首发）</span></td>
+<td><span class="sr-mono sr-nowrap">125B &#x2F; 6B</span></td>
+<td><span class="sr-mono sr-nowrap">0.1.x（首发）</span></td>
 <td><span class="sr-pill ok">主力</span></td>
 <td><span class="sr-mono">ISTA Q2_0 &#x2F; IQ2_XS &#x2F; IQ3_XXS &#x2F; IQ3_S &#x2F; Coder IQ1_M</span>；Unsloth UD-IQ4_XS～Q8_0；Gyro-S &#x2F; Gyro-M；Swift 1.5；NVFP4</td>
 <td>全平台</td>
 </tr>
 <tr>
 <td><strong>Qwen3.6-35B-A3B</strong></td>
-<td><span class="sr-mono">35B &#x2F; 3B</span></td>
-<td><span class="sr-mono">0.1.44</span></td>
+<td><span class="sr-mono sr-nowrap">35B &#x2F; 3B</span></td>
+<td><span class="sr-mono sr-nowrap">0.1.44</span></td>
 <td><span class="sr-pill ok">在列</span></td>
 <td><span class="sr-mono">UD-Q4_K_XL &#x2F; UD-Q6_K_XL &#x2F; Q8_0</span></td>
 <td><span class="sr-pill warn">无 Mac &#x2F; 无 Intel Arc</span></td>
 </tr>
 <tr>
 <td><strong>Tencent Hy4-Flash</strong></td>
-<td><span class="sr-mono">220B &#x2F; 12B</span></td>
-<td><span class="sr-mono">0.2.18</span></td>
+<td><span class="sr-mono sr-nowrap">220B &#x2F; 12B</span></td>
+<td><span class="sr-mono sr-nowrap">0.2.18</span></td>
 <td><span class="sr-pill ok">在列</span></td>
 <td><span class="sr-mono">Strata SQ-64 &#x2F; SQ-96 &#x2F; SQ-128</span></td>
 <td>Win &#x2F; Linux &#x2F; Mac &#x2F; Arc &#x2F; Spark</td>
 </tr>
 <tr>
 <td><strong>Inkling 2 Mini</strong></td>
-<td><span class="sr-mono">26.4B &#x2F; 3.4B</span></td>
-<td><span class="sr-mono">0.2.19</span></td>
+<td><span class="sr-mono sr-nowrap">26.4B &#x2F; 3.4B</span></td>
+<td><span class="sr-mono sr-nowrap">0.2.19</span></td>
 <td><span class="sr-pill ok">在列</span></td>
 <td><span class="sr-mono">Strata SQ-10 &#x2F; SQ-15 &#x2F; SQ-20</span>；Unsloth UD-Q2_K_XL～Q8_0</td>
 <td>全平台（4GB 卡可跑）</td>
 </tr>
 <tr>
-<td>DeepSeek-V4.1-Flash-1017</td>
+<td><strong>Qwen4-35B-A3B</strong></td>
+<td><span class="sr-mono sr-nowrap">35B &#x2F; 3B</span></td>
+<td><span class="sr-mono sr-nowrap">0.2.26</span></td>
+<td><span class="sr-pill ok">主力</span></td>
+<td><span class="sr-mono">strata Compact &#x2F; Balanced &#x2F; Ultra</span>；Unsloth UD-IQ3_XXS～Q4_K_XL</td>
+<td>NVIDIA &#x2F; AMD &#x2F; Arc（Linux）&#x2F; Apple；最低 6GB 显存</td>
+</tr>
+<tr>
+<td><span class="sr-nowrap">DeepSeek-V4.1-Flash-1017</span></td>
 <td>—</td>
-<td><span class="sr-mono">0.2.4</span></td>
+<td><span class="sr-mono sr-nowrap">0.2.4</span></td>
 <td><span class="sr-pill no">已移出</span></td>
 <td><span class="sr-mono">ISTA 2.00&#x2F;2.25bpw</span>、<span class="sr-mono">UD-IQ1_S&#x2F;M</span></td>
 <td>0.2.15 起不再运行</td>
 </tr>
 </tbody></table>
-<div class="note warning flat"><p><strong>三个必须澄清的坑</strong></p>
+<div class="sr-cap">Qwen4 三档模型体积：Compact 11.49GB / Balanced 22.64GB / Ultra 28.08GB；另需 11.5–21.8GB 的 N-gram 查表文件，按系统内存选择。</div>
+
+<div class="note warning flat"><p><strong>四个必须澄清的坑</strong></p>
 <p>① <strong>同名项目污染</strong>：stratallm.org 那类站点把 DeepSeek-V2-Lite、Mixtral 也列进「Supported Models」，并给出 <code>strata-cli run --model …</code> 命令——<strong>这不是 Niko1221&#x2F;Strata 的 CLI</strong>（真命令是 <code>strata launch --family …</code>）。那份清单不可信。</p>
 <p>② <strong>DeepSeek 已死</strong>：它跑在 0.2.4～0.2.13，0.2.15 起移除。网上「RTX 3060 跑 DeepSeek 9-11 tok&#x2F;s」「四卡 R9700 跑 74-77 tok&#x2F;s」都是绝版数据，别照着买硬盘（它要 245-280GB）。</p>
 <p>③ <strong>Hy4-Flash 是腾讯自家许可</strong>：Tencent Hy License，内部与一般商用 OK；以 MaaS 形式对外提供且年营收 &gt;5000 万美元或月活 &gt;1 亿，需单独书面授权。</p>
+<p>④ <strong>Qwen4 要 0.2.26 以上</strong>：它跑在新的 <code>strata-q4-lite</code> 引擎上，和 0.2.21 的 <code>strata-engine</code> 是两套东西，老版本直接不认 <code>.strata</code> 包；Mac 引擎到 0.2.28 才补齐，Intel Arc 首发只有 Linux。</p>
 </div>
 
 <h2 id="二、能力分：不比跑分比什么"><a href="#二、能力分：不比跑分比什么" class="headerlink" title="二、能力分：不比跑分比什么"></a>二、能力分：不比跑分比什么</h2><p>Strata 官方从不给模型打分。我从三个可核查来源合成了一把 <strong>0-100 的能力尺</strong>，避免拿不同 harness 的绝对分硬排：</p>
@@ -384,66 +395,66 @@
 </tr>
 </thead>
 <tbody><tr>
-<td>4-8GB 显存 + 16-32GB 内存<br><span class="sr-sub">轻薄本 &#x2F; 老卡</span></td>
-<td><strong>Inkling 2 Mini SQ-10</strong><br><span class="sr-sub">3060Ti 8G：43 tok&#x2F;s</span></td>
+<td><span class="sr-nowrap">4-8GB</span> 显存 + <span class="sr-nowrap">16-32GB</span> 内存<br><span class="sr-sub">轻薄本 &#x2F; 老卡</span></td>
+<td><strong class="sr-nowrap">Inkling 2 Mini SQ-10</strong><br><span class="sr-sub">3060Ti 8G：43 tok&#x2F;s</span></td>
 <td>Qwen3.6 UD-Q4_K_XL<br><span class="sr-sub">50-80 tok&#x2F;s，但需 ≥32GB 内存</span></td>
 <td><span class="sr-pill no">Qwen3.8 &#x2F; Hy4-Flash</span><br><span class="sr-sub">内存 &lt;64GB 会换页到 &lt;5 tok&#x2F;s</span></td>
 <td>能干活，Agent + 工具调用可用；中文写作别指望</td>
 </tr>
 <tr>
-<td>12GB 显存 + 32-48GB 内存<br><span class="sr-sub">RTX 3060 &#x2F; 5070 主流档</span></td>
-<td><strong>Qwen3.6 UD-Q4_K_XL</strong><br><span class="sr-sub">50-80 tok&#x2F;s，能力分 71.7</span></td>
-<td>Inkling SQ-10（5070：68 tok&#x2F;s）<br>Qwen3.8 Coder IQ1_M</td>
+<td><span class="sr-nowrap">12GB</span> 显存 + <span class="sr-nowrap">32-48GB</span> 内存<br><span class="sr-sub">RTX 3060 &#x2F; 5070 主流档</span></td>
+<td><strong class="sr-nowrap">Qwen4 Compact</strong><br><span class="sr-sub">3060 12G：86 tok&#x2F;s；5070：113</span></td>
+<td>Qwen3.6 UD-Q4_K_XL<br><span class="sr-sub">50-80 tok&#x2F;s；Inkling SQ-10（5070：68）</span></td>
 <td><span class="sr-pill no">Qwen3.8 IQ3_S</span><br><span class="sr-sub">54.8GB 内存占用，48GB 装不下</span></td>
-<td>甜点区。想跑 125B 只能上 Coder &#x2F; Gyro，中文与通用能力明显缩水</td>
+<td>Qwen4 把 35B 级模型压进 12GB 卡，比 Qwen3.6 快一档；代价是 N-gram 表另占约 11.5GB 存储</td>
 </tr>
 <tr>
-<td>12GB + 64GB 内存<br><span class="sr-sub">官方基准机</span></td>
-<td><strong>Qwen3.8 IQ2_XS</strong><br><span class="sr-sub">79 tok&#x2F;s，能力 76.9</span></td>
-<td>IQ3_S（53 tok&#x2F;s，能力 80.4）<br>Swift 1.5</td>
+<td><span class="sr-nowrap">12GB</span> + <span class="sr-nowrap">64GB</span> 内存<br><span class="sr-sub">官方基准机</span></td>
+<td><strong class="sr-nowrap">Qwen4 Compact</strong><br><span class="sr-sub">5070：113 tok&#x2F;s</span></td>
+<td>Qwen3.8 IQ2_XS（79 tok&#x2F;s）<br>IQ3_S（53 tok&#x2F;s）</td>
 <td>UD-Q4_K_XL<br><span class="sr-sub">64GB 上仅 7-8.5 tok&#x2F;s（走 SSD）</span></td>
-<td>最均衡的一档。<strong>IQ2_XS 与 Q2_0 的 1.2 分能力差，换 25 tok&#x2F;s，值得</strong></td>
+<td>比 IQ2_XS 快约 40%；同一张 12GB 卡跑 Ultra 档只有 21 tok&#x2F;s，别硬上</td>
 </tr>
 <tr>
-<td>16GB 显存 + 64GB 内存<br><span class="sr-sub">5070Ti &#x2F; 9070XT &#x2F; 笔记本 4090</span></td>
-<td><strong>Qwen3.8 IQ3_S</strong><br><span class="sr-sub">43-57 tok&#x2F;s，能力 80.4</span></td>
-<td>Gyro-M（48-58 tok&#x2F;s）<br>Inkling SQ-15</td>
+<td><span class="sr-nowrap">16GB</span> 显存 + <span class="sr-nowrap">64GB</span> 内存<br><span class="sr-sub">5070Ti &#x2F; 9070XT &#x2F; 笔记本 4090</span></td>
+<td><strong class="sr-nowrap">Qwen4 Compact</strong><br><span class="sr-sub">5070 Ti：188 tok&#x2F;s</span></td>
+<td>Qwen3.8 IQ3_S（43-57 tok&#x2F;s）<br>Qwen4 Ultra（社区 162，需卸载）</td>
 <td>Hy4-Flash SQ-96&#x2F;128</td>
-<td>单卡体验天花板附近。Gyro-M 在 16GB 上过 6 项代码实测，工具调用比 Gyro-S 稳</td>
+<td>单卡性价比最高的一档。要质量选 IQ3_S，要速度直接上 Qwen4 Compact</td>
 </tr>
 <tr>
-<td>24GB 显存 + 64-128GB 内存<br><span class="sr-sub">3090 &#x2F; 4090</span></td>
-<td><strong>Qwen3.8 IQ3_S</strong><br><span class="sr-sub">100-140 tok&#x2F;s（官方预估）</span></td>
-<td>Inkling UD-Q4_K_XL<br><span class="sr-sub">4090 32K 后长对话 92 tok&#x2F;s</span></td>
+<td><span class="sr-nowrap">24GB</span> 显存 + <span class="sr-nowrap">64-128GB</span> 内存<br><span class="sr-sub">3090 &#x2F; 4090</span></td>
+<td><strong class="sr-nowrap">Qwen4 Compact</strong><br><span class="sr-sub">4090：251 &#x2F; 3090：195 tok&#x2F;s</span></td>
+<td>Qwen3.8 IQ3_S（质量档）<br>Qwen4 Balanced（22.64GB，刚好装下）</td>
 <td>—</td>
-<td><strong>内存比显存更决定速度</strong>：同为 3090，192GB→41 tok&#x2F;s，64GB→21 tok&#x2F;s</td>
+<td><strong>内存比显存更决定速度</strong>：同为 3090，192GB→41 tok&#x2F;s，64GB→21 tok&#x2F;s；Qwen4 对内存没那么敏感</td>
 </tr>
 <tr>
-<td>32GB 显存 + 128GB 内存<br><span class="sr-sub">RTX 5090 &#x2F; PRO 5000</span></td>
-<td><strong>Qwen3.8 IQ2_XS &#x2F; IQ3_S</strong><br><span class="sr-sub">179 tok&#x2F;s（4K）→165（128K）</span></td>
-<td>Hy4-Flash SQ-64（90-111）<br>Qwen3.6（215）</td>
+<td><span class="sr-nowrap">32GB</span> 显存 + <span class="sr-nowrap">128GB</span> 内存<br><span class="sr-sub">RTX 5090 &#x2F; PRO 5000</span></td>
+<td><strong class="sr-nowrap">Qwen4 Compact</strong><br><span class="sr-sub">5090：347 tok&#x2F;s</span></td>
+<td>Qwen3.8 IQ2_XS &#x2F; IQ3_S（179）<br>Qwen4 Ultra（28.08GB）</td>
 <td>—</td>
-<td>单卡封顶。32G 显存的真正价值是余裕（7-10GB 净空），不是速度本身</td>
+<td>单卡封顶。35B&#x2F;3B 的 Qwen4 在 5090 上比 125B 快一倍，长上下文能力另算</td>
 </tr>
 <tr>
-<td>2-4 卡 + 128GB+ 内存</td>
+<td>2-4 卡 + <span class="sr-nowrap">128GB+</span> 内存</td>
 <td><strong>4×5090 IQ3_S</strong><br><span class="sr-sub">单流 253-294，16 并发 1132 tok&#x2F;s</span></td>
 <td>3×V100 32G（366-381 代码）<br>4×R9700 Hy4（57-103）</td>
 <td><span class="sr-pill warn">指望 4 倍线性加速</span></td>
 <td>双卡 3090：Coder 66.8→98.6（1.48×）；<strong>四卡不是 4 倍</strong>，瓶颈在 PCIe + 内存带宽</td>
 </tr>
 <tr>
-<td>Apple Silicon<br><span class="sr-sub">M5 Max &#x2F; M6 Mac mini 24-128GB</span></td>
-<td><strong>Inkling 2 Mini SQ-10</strong><br><span class="sr-sub">M6 24GB：33.6 单路 &#x2F; 60.6 四并发</span></td>
-<td>Qwen3.8 UD-Q4_K_XL<br><span class="sr-sub">M5 Max 94.7 tok&#x2F;s，预填 6769</span></td>
+<td>Apple Silicon<br><span class="sr-sub">M5 Max &#x2F; M6 Mac mini <span class="sr-nowrap">24-128GB</span></span></td>
+<td><strong class="sr-nowrap">Inkling 2 Mini SQ-10</strong><br><span class="sr-sub">M6 <span class="sr-nowrap">24GB</span>：33.6 单路 &#x2F; 60.6 四并发</span></td>
+<td>Qwen3.8 UD-Q4_K_XL<br><span class="sr-sub">M5 Max 94.7 tok&#x2F;s，预填 6769</span><br>Qwen4 Compact（M5 Max：79-80）</td>
 <td><span class="sr-pill no">Qwen3.6-35B-A3B</span><br><span class="sr-sub">该模型明确不支持 Mac</span></td>
-<td>24GB 统一内存是分水岭：Strata 比同机 Unsloth 快 54%，预填 2.17 倍</td>
+<td>24GB 统一内存是分水岭：Strata 比同机 Unsloth 快 54%，预填 2.17 倍。Qwen4 的 Mac 引擎 0.2.28 才补齐</td>
 </tr>
 </tbody></table>
 <h2 id="七、必须泼的三盆冷水"><a href="#七、必须泼的三盆冷水" class="headerlink" title="七、必须泼的三盆冷水"></a>七、必须泼的三盆冷水</h2><div class="note danger flat"><p><strong>① 「厂商跑分 ≠ 你的机器」不是套话，是数量级问题。</strong> 上表速度里，官方自测占多数，且官方自己注明「其他显卡的吞吐是按带宽推算的估计值，误差可能有两成」。而同一套配置跑两次 512 token，5090 出过 294 和 253 两个结果——<strong>波动 10% 起步</strong>。任何一个单次数字拿出来当定理都别信。</p>
 </div>
 
-<div class="note warning flat"><p><strong>② 版本迭代速度已经让历史 benchmark 失效。</strong> 9 月 24 日建仓到 11 月 25 日，已到 0.2.21（9 周约 60 个版本）。0.2.21 对 Inkling 的改动是：4090 32K 长对话 29→92 tok&#x2F;s、3060Ti 8G SQ-10 11→43、5070 12G 12.5→68、RX 7900 XT 4.9→66。<strong>你网上搜到的 Inkling 测评，绝大多数是 0.2.19 &#x2F; 0.2.20 的，已经低了 3 倍。</strong> 代价也写了：24G 的 40&#x2F;50 系默认改成 1 个 slot，RX 7900 XT 配 SQ-20 解码低约 7%，AMD 12G 卡跑 Inkling 低约 13%。</p>
+<div class="note warning flat"><p><strong>② 版本迭代速度已经让历史 benchmark 失效。</strong> 9 月 24 日建仓到 11 月 25 日，已到 0.2.21（9 周约 60 个版本）；到 12 月 7 日已经是 0.2.28。0.2.21 对 Inkling 的改动是：4090 32K 长对话 29→92 tok&#x2F;s、3060Ti 8G SQ-10 11→43、5070 12G 12.5→68、RX 7900 XT 4.9→66。<strong>你网上搜到的 Inkling 测评，绝大多数是 0.2.19 &#x2F; 0.2.20 的，已经低了 3 倍。</strong> Qwen4 更极端：12-04 发布，三天内连出 0.2.26 &#x2F; 0.2.27 &#x2F; 0.2.28 三个版本，0.2.28 才补上 Mac 引擎。代价也写了：24G 的 40&#x2F;50 系默认改成 1 个 slot，RX 7900 XT 配 SQ-20 解码低约 7%，AMD 12G 卡跑 Inkling 低约 13%。</p>
 </div>
 
 <div class="note danger flat"><p><strong>③ 这是单请求引擎，不是团队服务器。</strong> Strata 默认一次只答一个问题，其余排队。8GB 卡上第二条请求进来 TTFT 直接排队 &gt;3.1 秒。它的定位是「个人电脑上的我的模型」——如果你想给十个人同时用，或想用多台笔记本组集群，Strata 本身不解决多机问题，它只解决单机内的显存 &#x2F; 内存 &#x2F; SSD 三级调度。</p>
@@ -451,7 +462,8 @@
 
 <h2 id="八、数据来源"><a href="#八、数据来源" class="headerlink" title="八、数据来源"></a>八、数据来源</h2><h4 id="引擎与兼容性（权威）"><a href="#引擎与兼容性（权威）" class="headerlink" title="引擎与兼容性（权威）"></a>引擎与兼容性（权威）</h4><ul>
 <li>Strata 官方仓库 README &#x2F; docs&#x2F;MODELS.md &#x2F; docs&#x2F;MULTI_GPU.md &#x2F; docs&#x2F;OLDER_GPUS.md — github.com&#x2F;Niko1221&#x2F;Strata</li>
-<li>Strata v0.2.21 &#x2F; v0.2.20 &#x2F; v0.2.19 &#x2F; v0.2.18 &#x2F; v0.2.14 &#x2F; v0.2.12 &#x2F; v0.2.9 Release Notes — 速度、提速倍数、已知问题、模型加入与移除版本</li>
+<li>Strata v0.2.28 &#x2F; v0.2.27 &#x2F; v0.2.26 &#x2F; v0.2.21 &#x2F; v0.2.20 &#x2F; v0.2.19 &#x2F; v0.2.18 &#x2F; v0.2.14 &#x2F; v0.2.12 &#x2F; v0.2.9 Release Notes — 速度、提速倍数、已知问题、模型加入与移除版本；0.2.26 起含 Qwen4 的 <code>strata-q4-lite</code> 引擎</li>
+<li>Strata PR #7790（q4-lite 引擎实现：复用 35B-A3B 几何 + Flash-Next 机制、in-file MTP）与 PR #7896（CUDA 上的 IQ2 量化支持）— Qwen4 的量化包与上下文上限（<code>.strata</code> 512K &#x2F; GGUF 1M）</li>
 <li>VRAMCalculator《Strata engine Dropped DeepSeek》（2026-11-22）— 0.2.19 四模型族清单与各包体积</li>
 <li>SSD Nodes《Self-host Qwen3.8-Flash-Next》（2026-11-19）— DeepSeek 于 0.2.15 移出、Qwen3.6 于 0.1.44 加入的版本线</li>
 </ul>
@@ -460,6 +472,8 @@
 <li>Qwen3.6-35B-A3B 官方发布页 — SWE-bench Verified 73.4 &#x2F; Terminal-Bench 2.0 51.5 &#x2F; MCPMark 37.0 &#x2F; GPQA 86.0 &#x2F; AIME26 92.7 &#x2F; LiveCodeBench v6 80.4 &#x2F; MMLU-Pro 85.2 &#x2F; C-Eval 90.0</li>
 <li>Thinking Machines Lab《Introducing Inkling 2 Mini》（2026-11-20）— DeepSWE v1.1 48.2%、SWE-bench Pro v2 Hard 77.9%、Vals Index v2.2 46.5%、AA 智能指数 20.1、BrowseComp 79.0、MultiChallenge 50.0、ComplexConstraints 33.4，及中文截断 &#x2F; 中英混杂的官方局限说明</li>
 <li>腾讯混元 Hy4-Flash 官方 GitHub 与 WorkIndex 内部评测 — 综合 42.1（Hy4 51.4 &#x2F; Hy4 Preview 39.7）、MMLU 88.7、MMLU-Pro 71.1、C-Eval 92.0；85 人盲测满意度 2.79&#x2F;4</li>
+<li>Qwen4-35B-A3B 官方 model card &#x2F; Hugging Face（2026-12-04）— 35B 总参 &#x2F; 3B 激活、1M 上下文、原生多模态、Apache 2.0；DeepSWE v1.1 61.8 &#x2F; NL2Repo 51.7 &#x2F; GPQA 86.9 &#x2F; Terminal-Bench 4.1 21.2 &#x2F; MMMU-Pro 76</li>
+<li>Artificial Analysis（v5.0.2，2026-12）— Intelligence Index 25（xhigh），MoE 小激活档第一；单位任务成本约 $0.55，约为 Qwen3.8-27B 的 1&#x2F;6</li>
 </ul>
 <h4 id="速度与兼容性实测（社区，已在表中标注数据性质）"><a href="#速度与兼容性实测（社区，已在表中标注数据性质）" class="headerlink" title="速度与兼容性实测（社区，已在表中标注数据性质）"></a>速度与兼容性实测（社区，已在表中标注数据性质）</h4><ul>
 <li>官方基准：RTX 5070 12G&#x2F;64G 五档量化、RX 9070 XT 16G&#x2F;47G、RTX 5090 32G 社区提交（179.4 tok&#x2F;s）、双 RTX 3090 + EPYC（Coder 单卡 66.8 → 双卡 98.6&#x2F;103.3）</li>
@@ -468,16 +482,22 @@
 <li>Gyro-M 16GB 实测（RTX 2000 Ada 16G + 64G DDR4）：decode 48-58 tok&#x2F;s、长文检索 15&#x2F;15、推理 85.4%、HumanEval Remix 99%</li>
 <li>Apple：M6 Mac mini 24GB SQ-10 单路 33.6 &#x2F; 四并发 60.6（Strata）vs Unsloth 21.77；M5 Max IQ3_S 94.7 tok&#x2F;s</li>
 <li>Qwen3.6 跨平台：RTX 5090 215.1 &#x2F; M5 Max 36GB 178.0 &#x2F; RX 7900 XTX 125.5 &#x2F; RTX 3090 101.7 &#x2F; M4 Max 128GB 81.1（llamaperf 汇总）</li>
+<li>Qwen4 官方基准（0.2.26，无 MTP）：5090 347 &#x2F; 4090 251 &#x2F; 3090 195 &#x2F; 5080-5070Ti 188 &#x2F; 5070 113 &#x2F; 3060 86 tok&#x2F;s</li>
+<li>Qwen4 社区实测：Unsloth GGUF UD-IQ3_XXS @40K（3060 78 &#x2F; 5070Ti 169 &#x2F; 3090 166 &#x2F; 4090 225 &#x2F; 5090 297）；M5 Max Compact 79-80（Q8 PLE 表 51-53）；5070 Ultra 21（重度卸载，预填 728@16K）</li>
 </ul>
 <h4 id="已剔除的不可信来源"><a href="#已剔除的不可信来源" class="headerlink" title="已剔除的不可信来源"></a>已剔除的不可信来源</h4><ul>
 <li>stratallm.org 的「Supported Models」清单（含 DeepSeek-V2-Lite &#x2F; Mixtral，CLI 命令与真实项目不符）</li>
 <li>stratat.com 的 DeepSeek-V4.1-Flash-1017 指南（约 4GB &#x2F; 16GB RAM &#x2F; CPU 推理，与该模型实际 245-280GB 包体完全矛盾）</li>
 <li>各类「Strata 评分 88&#x2F;100」类站点：那是给引擎的采用度 &#x2F; 新鲜度分，不是模型能力分</li>
 </ul>
+<div class="note warning flat"><p><strong>关于 Qwen4 数据的口径</strong>：Qwen4-35B-A3B 2026-12-04 才发布，0.2.26～0.2.28 是三个连续的小版本，官方基准与社区实测的配置并不完全对齐（MTP 开关、Loop、KV 精度、N-gram 表放内存还是 SSD 都会改数字）。上表把「官方基准」和「社区实测」分开写了出处，但<strong>跨行仍不能直接比大小</strong>；Balanced 档目前没有公开的绝对速度，只有「同卡比 Unsloth UD-Q4_K_XL 慢约 2.5×」这类相对结论。</p>
+</div>
+
+
 <div class="note default flat"><p><strong>使用建议</strong>：把这张表当「选型地图」而不是「采购依据」。真正下单前，用 <code>strata launch --family … --plan</code> 先看运行计划（不下载不启动），确认显存 &#x2F; 内存账本对得上，再拿你自己最常用的 5-10 条真实提示词跑一轮。官方也明确说了：数字不是承诺值。</p>
 </div>
 
-<div class="sr-cap" style="text-align:center;margin-top:26px">数据整理于 2026-11-25 · 引擎基线 v0.2.21 · 共 56 条「模型包 × 硬件配置」记录，覆盖 20 个量化包 · 能力分为多源合成的相对排序，非官方口径</div>
+<div class="sr-cap" style="text-align:center;margin-top:26px">数据整理于 2026-12-07 · 引擎基线 v0.2.21，Qwen4 部分 v0.2.26–v0.2.28 · 共 70 条「模型包 × 硬件配置」记录，覆盖 24 个量化包 · 能力分为多源合成的相对排序，非官方口径</div>
 
 <script src="/js/chart.umd.min.js"></script>
 <script src="/js/strata-report.js"></script>

@@ -342,3 +342,24 @@ table.sr-table .sr-num {
 .post-content:has(#srMatrix) table td:first-child {
   min-width: 148px;
 }
+
+/* 报告内表格：表头与短数值不换行，避免窄列把 "125B / 6B" 拆成两行 */
+.post-content:has(#srMatrix) table th {
+  white-space: nowrap;
+}
+
+.sr-nowrap {
+  white-space: nowrap;
+}
+
+/* 首列模型名不拆行（Qwen3.8-Flash-Next 等较长） */
+.post-content:has(#srMatrix) table td:first-child strong,
+.post-content:has(#srMatrix) table td:first-child b {
+  white-space: nowrap;
+}
+
+/* 中文不要在词语中间断开（"内" / "存" 分到两行） */
+.post-content:has(#srMatrix) table th,
+.post-content:has(#srMatrix) table td {
+  word-break: keep-all;
+}

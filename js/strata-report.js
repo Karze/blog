@@ -70,7 +70,22 @@
     { fam: 'Inkling 2 Mini', pkg: 'Strata SQ-20', short: 'SQ-20', gpu: 'Mac M5 Max（多缓冲）', plat: 'Apple', vram: 128, ram: 128, ngpu: 1, spd: 73, pre: 4000, fit: 100, est: false, cap: [88, 88, 94, 93, 54], note: '0.2.20 多缓冲档 73.4；0.2.21 预填再 +62%' },
     { fam: 'Inkling 2 Mini', pkg: 'Unsloth UD-Q4_K_XL', short: 'UD-Q4_K_XL', gpu: 'RTX 4090 24G + 32K', plat: 'NVIDIA', vram: 24, ram: 64, ngpu: 1, spd: 92, pre: 2500, fit: 100, est: false, cap: [90, 90, 95, 94, 56], note: '0.2.21：29→92' },
     { fam: 'Inkling 2 Mini', pkg: 'Unsloth UD-Q4_K_XL', short: 'UD-Q4_K_XL', gpu: 'RTX 5090 32G', plat: 'NVIDIA', vram: 32, ram: 64, ngpu: 1, spd: 180, pre: 6967, fit: 100, est: false, cap: [90, 90, 95, 94, 56], note: '0.2.21 预填 3923→6967' },
-    { fam: 'Inkling 2 Mini', pkg: 'Unsloth UD-IQ3_XXS', short: 'UD-IQ3_XXS', gpu: 'RX 7900 XT 16G', plat: 'AMD', vram: 16, ram: 64, ngpu: 1, spd: 66, pre: 2000, fit: 100, est: false, cap: [72, 74, 86, 84, 46], note: '0.2.21：4.9→66（AMD 低显存此前严重退化）' }
+    { fam: 'Inkling 2 Mini', pkg: 'Unsloth UD-IQ3_XXS', short: 'UD-IQ3_XXS', gpu: 'RX 7900 XT 16G', plat: 'AMD', vram: 16, ram: 64, ngpu: 1, spd: 66, pre: 2000, fit: 100, est: false, cap: [72, 74, 86, 84, 46], note: '0.2.21：4.9→66（AMD 低显存此前严重退化）' },
+    // ---- Qwen4-35B-A3B（0.2.26 新增，2026-12-04 发布） ----
+    { fam: 'Qwen4-35B-A3B', pkg: 'strata Compact', short: 'Compact', gpu: 'RTX 5090 32G + 64G', plat: 'NVIDIA', vram: 32, ram: 64, ngpu: 1, spd: 347, pre: null, fit: 100, est: false, cap: [85, 81, 88, 89, 83], note: '0.2.26 官方程式（无 MTP）；N-gram 表常驻内存，另占 11.5-21.8GB 存储' },
+    { fam: 'Qwen4-35B-A3B', pkg: 'strata Compact', short: 'Compact', gpu: 'RTX 4090 24G + 64G', plat: 'NVIDIA', vram: 24, ram: 64, ngpu: 1, spd: 251, pre: null, fit: 100, est: false, cap: [85, 81, 88, 89, 83], note: '0.2.26 官方程式；200-450K 长上下文社区实测 74-92' },
+    { fam: 'Qwen4-35B-A3B', pkg: 'strata Compact', short: 'Compact', gpu: 'RTX 3090 24G + 64G', plat: 'NVIDIA', vram: 24, ram: 64, ngpu: 1, spd: 195, pre: null, fit: 100, est: false, cap: [85, 81, 88, 89, 83], note: '0.2.26 官方程式' },
+    { fam: 'Qwen4-35B-A3B', pkg: 'strata Compact', short: 'Compact', gpu: 'RTX 5070 Ti 16G + 64G', plat: 'NVIDIA', vram: 16, ram: 64, ngpu: 1, spd: 188, pre: null, fit: 100, est: false, cap: [85, 81, 88, 89, 83], note: '官方把 RTX 5080 / 5070 Ti 合并给值' },
+    { fam: 'Qwen4-35B-A3B', pkg: 'strata Compact', short: 'Compact', gpu: 'RTX 5070 12G + 32G', plat: 'NVIDIA', vram: 12, ram: 32, ngpu: 1, spd: 113, pre: null, fit: 100, est: false, cap: [85, 81, 88, 89, 83], note: '0.2.28 引擎更新后社区 112；6GB 起可跑但需卸载' },
+    { fam: 'Qwen4-35B-A3B', pkg: 'strata Compact', short: 'Compact', gpu: 'RTX 3060 12G + 32G', plat: 'NVIDIA', vram: 12, ram: 32, ngpu: 1, spd: 86, pre: null, fit: 100, est: false, cap: [85, 81, 88, 89, 83], note: '官方程式；社区 0.2.26 无 MTP 63，区间 60-90' },
+    { fam: 'Qwen4-35B-A3B', pkg: 'strata Compact', short: 'Compact', gpu: 'Mac M5 Max 128G', plat: 'Apple', vram: 128, ram: 128, ngpu: 1, spd: 79, pre: null, fit: 100, est: false, cap: [85, 81, 88, 89, 83], note: '社区 79-80；换 Q8 PLE 表降到 51-53；Mac 最低 16GB，引擎 0.2.28 补齐' },
+    { fam: 'Qwen4-35B-A3B', pkg: 'strata Ultra', short: 'Ultra', gpu: 'RTX 4080 SUPER 16G + 64G', plat: 'NVIDIA', vram: 16, ram: 64, ngpu: 1, spd: 162, pre: 215, fit: 100, est: false, cap: [88, 84, 91, 92, 86], note: '第三方 abliterated + Loop 适配器；解码均值 162 / 峰值 215，预填均值 151.7' },
+    { fam: 'Qwen4-35B-A3B', pkg: 'strata Ultra', short: 'Ultra', gpu: 'RTX 5070 12G + 32G', plat: 'NVIDIA', vram: 12, ram: 32, ngpu: 1, spd: 21, pre: 728, fit: 100, est: false, cap: [88, 84, 91, 92, 86], note: '28.08GB 模型塞 12GB 显存，重度卸载；预填 728 tok/s @16K' },
+    { fam: 'Qwen4-35B-A3B', pkg: 'Unsloth UD-IQ3_XXS', short: 'UD-IQ3_XXS', gpu: 'RTX 3060 12G + 32G', plat: 'NVIDIA', vram: 12, ram: 32, ngpu: 1, spd: 78, pre: null, fit: 100, est: false, cap: [84, 80, 87, 88, 82], note: 'Unsloth GGUF，40K 上下文；Balanced 档在同卡比 UD-Q4_K_XL 慢约 2.5×' },
+    { fam: 'Qwen4-35B-A3B', pkg: 'Unsloth UD-IQ3_XXS', short: 'UD-IQ3_XXS', gpu: 'RTX 5070 Ti 16G + 64G', plat: 'NVIDIA', vram: 16, ram: 64, ngpu: 1, spd: 169, pre: null, fit: 100, est: false, cap: [84, 80, 87, 88, 82], note: 'Unsloth GGUF，40K 上下文' },
+    { fam: 'Qwen4-35B-A3B', pkg: 'Unsloth UD-IQ3_XXS', short: 'UD-IQ3_XXS', gpu: 'RTX 3090 24G + 64G', plat: 'NVIDIA', vram: 24, ram: 64, ngpu: 1, spd: 166, pre: null, fit: 100, est: false, cap: [84, 80, 87, 88, 82], note: 'Unsloth GGUF，40K 上下文' },
+    { fam: 'Qwen4-35B-A3B', pkg: 'Unsloth UD-IQ3_XXS', short: 'UD-IQ3_XXS', gpu: 'RTX 4090 24G + 64G', plat: 'NVIDIA', vram: 24, ram: 64, ngpu: 1, spd: 225, pre: null, fit: 100, est: false, cap: [84, 80, 87, 88, 82], note: 'Unsloth GGUF，40K 上下文' },
+    { fam: 'Qwen4-35B-A3B', pkg: 'Unsloth UD-IQ3_XXS', short: 'UD-IQ3_XXS', gpu: 'RTX 5090 32G + 64G', plat: 'NVIDIA', vram: 32, ram: 64, ngpu: 1, spd: 297, pre: null, fit: 100, est: false, cap: [84, 80, 87, 88, 82], note: 'Unsloth GGUF，40K 上下文' }
   ];
 
   var WSETS = {
@@ -85,13 +100,15 @@
     'Qwen3.8-Flash-Next': '#49b1f5',
     'Qwen3.6-35B-A3B': '#00c4b6',
     'Tencent Hy4-Flash': '#ff7242',
-    'Inkling 2 Mini': '#9b6dff'
+    'Inkling 2 Mini': '#9b6dff',
+    'Qwen4-35B-A3B': '#e05e8a'
   };
   var famShort = function (f) {
     return f.replace('Qwen3.8-Flash-Next', 'Qwen3.8-FN')
       .replace('Qwen3.6-35B-A3B', 'Qwen3.6-35B')
       .replace('Tencent Hy4-Flash', 'Hy4-Flash')
-      .replace('Inkling 2 Mini', 'Inkling2M');
+      .replace('Inkling 2 Mini', 'Inkling2M')
+      .replace('Qwen4-35B-A3B', 'Qwen4-35B');
   };
 
   var PKG = {};
@@ -172,6 +189,7 @@
     if (k === 'score') return capOf(d);
     if (k === 'ts') return tsOf(d);
     if (k === 'src') return d.est ? 0 : 1;
+    if (k === 'pre') return d.pre || 0;
     return d[k];
   }
 
@@ -211,7 +229,7 @@
         '<td class="sr-num sr-mono">' + d.vram + '</td>' +
         '<td class="sr-num sr-mono">' + d.ram + '</td>' +
         '<td class="sr-num sr-mono" style="color:var(--sr-ok);font-weight:600">' + d.spd + '</td>' +
-        '<td class="sr-num sr-mono">' + d.pre.toLocaleString() + '</td>' +
+        '<td class="sr-num sr-mono">' + (d.pre ? d.pre.toLocaleString() : '—') + '</td>' +
         '<td class="sr-num"><span class="sr-bar"><i style="width:' + sc + '%;background:' + barColor + '"></i></span><span class="sr-mono">' + sc.toFixed(1) + '</span></td>' +
         '<td class="sr-num sr-mono" style="font-weight:600">' + ts.toFixed(1) + '</td>' +
         '<td>' + fit + '</td>' +
