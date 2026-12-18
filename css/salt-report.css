@@ -1,0 +1,297 @@
+/* ==========================================================================
+   SALT 报告文章样式 —— 只作用于文章内的 .salt-* 容器
+   颜色全部走 Butterfly 主题变量（--card-bg / --text-highlight-color / --light-grey）
+   自动适配浅色与深色模式
+   ========================================================================== */
+
+:root {
+  --salt-muted: #858585;
+  --salt-line: rgba(0, 0, 0, .12);
+  --salt-node-bg: #ffffff;
+  --salt-dim: rgba(0, 0, 0, .035);
+  --salt-teach: #0d9488;
+  --salt-teach-bg: rgba(13, 148, 136, .09);
+  --salt-stu: #7c3aed;
+  --salt-stu-bg: rgba(124, 58, 237, .08);
+  --salt-loss: #d94848;
+  --salt-loss-bg: rgba(217, 72, 72, .07);
+  --salt-edge: #94a3b8;
+}
+
+[data-theme='dark'] {
+  --salt-muted: rgba(255, 255, 255, .55);
+  --salt-line: rgba(255, 255, 255, .16);
+  --salt-node-bg: #1c1c1c;
+  --salt-dim: rgba(255, 255, 255, .05);
+  --salt-teach: #2dd4bf;
+  --salt-teach-bg: rgba(45, 212, 191, .10);
+  --salt-stu: #a78bfa;
+  --salt-stu-bg: rgba(167, 139, 250, .12);
+  --salt-loss: #ff7b72;
+  --salt-loss-bg: rgba(255, 123, 114, .10);
+  --salt-edge: #6b7280;
+}
+
+/* 副标题 / 元信息 */
+.salt-meta {
+  font-size: 13px;
+  color: var(--salt-muted);
+  line-height: 1.8;
+  margin: 0 0 18px;
+}
+
+.salt-meta code {
+  background: var(--salt-dim);
+  color: var(--salt-teach);
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 12.5px;
+}
+
+/* 图（SVG / 条形图）容器 */
+.salt-figure {
+  margin: 20px 0 22px;
+}
+
+.salt-fig-title {
+  font-size: 13px;
+  font-weight: 700;
+  margin: 0 0 10px;
+  text-align: left;
+  color: var(--text-highlight-color);
+}
+
+.salt-fig-title.is-teach {
+  color: var(--salt-teach);
+}
+
+.salt-fig-title.is-stu {
+  color: var(--salt-stu);
+}
+
+.salt-figure svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.salt-figure figcaption {
+  font-size: 12px;
+  color: var(--salt-muted);
+  text-align: center;
+  line-height: 1.7;
+  margin-top: 8px;
+}
+
+/* SVG 内部配色 */
+.salt-figure svg text {
+  font-family: inherit;
+}
+
+.salt-figure .n {
+  fill: var(--salt-node-bg);
+  stroke: var(--salt-line);
+  stroke-width: 1.5;
+}
+
+.salt-figure .n-teach {
+  fill: var(--salt-teach-bg);
+  stroke: var(--salt-teach);
+  stroke-width: 1.5;
+}
+
+.salt-figure .n-stu {
+  fill: var(--salt-stu-bg);
+  stroke: var(--salt-stu);
+  stroke-width: 1.5;
+}
+
+.salt-figure .n-loss {
+  fill: var(--salt-loss-bg);
+  stroke: var(--salt-loss);
+  stroke-width: 1.5;
+}
+
+.salt-figure .e {
+  stroke: var(--salt-edge);
+  stroke-width: 2;
+  fill: none;
+}
+
+.salt-figure .eh {
+  fill: var(--salt-edge);
+}
+
+.salt-figure .t {
+  fill: var(--text-highlight-color);
+  font-weight: 600;
+}
+
+.salt-figure .t-soft {
+  fill: var(--salt-muted);
+}
+
+.salt-figure .t-teach {
+  fill: var(--salt-teach);
+  font-weight: 600;
+}
+
+.salt-figure .t-stu {
+  fill: var(--salt-stu);
+  font-weight: 600;
+}
+
+.salt-figure .t-loss {
+  fill: var(--salt-loss);
+  font-weight: 700;
+}
+
+/* 结果条形图 */
+.salt-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.salt-bar-label {
+  flex: 0 0 92px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-highlight-color);
+}
+
+.salt-bar-track {
+  flex: 1 1 auto;
+  height: 26px;
+  border-radius: 6px;
+  background: var(--salt-dim);
+  overflow: hidden;
+}
+
+.salt-bar-fill {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  padding-right: 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 700;
+  white-space: nowrap;
+  color: #fff;
+  background: linear-gradient(90deg, #0d9488, #14b8a6);
+}
+
+.salt-bar-fill.is-dim {
+  color: var(--salt-muted);
+  background: var(--salt-line);
+}
+
+.salt-bar-note {
+  font-size: 12px;
+  color: var(--salt-muted);
+  margin: 12px 0 0;
+  text-align: left;
+}
+
+/* 三要点 */
+.salt-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 18px 0 22px;
+}
+
+.salt-pillar {
+  border: 1px solid var(--salt-line);
+  border-radius: 8px;
+  padding: 14px 16px;
+  background: var(--salt-dim);
+}
+
+.salt-pillar h4 {
+  margin: 0 0 6px;
+  padding: 0;
+  border: none;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--salt-teach);
+}
+
+.salt-pillar p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--salt-muted);
+  text-align: left;
+}
+
+/* 对比表 */
+.salt-table-wrap {
+  overflow-x: auto;
+  margin: 16px 0 20px;
+}
+
+table.salt-table {
+  width: 100%;
+  min-width: 520px;
+  font-size: 13.5px;
+  text-align: left;
+}
+
+table.salt-table th,
+table.salt-table td {
+  text-align: left;
+  padding: 9px 12px;
+}
+
+table.salt-table thead th {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--salt-muted);
+  white-space: nowrap;
+}
+
+table.salt-table tbody td:nth-child(2) {
+  color: var(--salt-teach);
+  font-weight: 600;
+}
+
+/* 结论盒 */
+.salt-summary {
+  border-left: 4px solid var(--salt-teach);
+  background: var(--salt-dim);
+  border-radius: 0 8px 8px 0;
+  padding: 14px 18px;
+  margin: 18px 0 8px;
+}
+
+.salt-summary p {
+  margin: 0;
+  text-align: left;
+}
+
+.salt-summary p + p {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--salt-muted);
+}
+
+/* 正文两端对齐会让表格单元格字距被拉开，表格内统一改为左对齐 */
+.post-content:has(.salt-meta) table th,
+.post-content:has(.salt-meta) table td {
+  text-align: left;
+}
+
+@media (max-width: 768px) {
+  .salt-pillars {
+    grid-template-columns: 1fr;
+  }
+
+  .salt-bar-label {
+    flex-basis: 72px;
+    font-size: 12px;
+  }
+}

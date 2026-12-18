@@ -1,0 +1,315 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>SALT：用静态教师锚定表征 | 镜中的幽灵小站</title><meta name="author" content="镜中的幽灵"><meta name="copyright" content="镜中的幽灵"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="Static-teacher Asymmetric Latent Training · 两阶段解耦 · 无 EMA · 无 SIGReg · 无 stop-gradient  JEPA 的训练目标里藏着一个「偷懒的完美解」：编码器对所有输入都输出同一个常量，预测误差就能归零。围绕这个坍缩问题，业界堆了一整套补丁——EMA 动量教师、stop-gradient、SIGReg 正则——它们都有效，但都">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SALT：用静态教师锚定表征">
+<meta property="og:url" content="https://mirror-ghost.netlify.app/2026/12/18/SALT-%E7%94%A8%E9%9D%99%E6%80%81%E6%95%99%E5%B8%88%E9%94%9A%E5%AE%9A%E8%A1%A8%E5%BE%81/index.html">
+<meta property="og:site_name" content="镜中的幽灵小站">
+<meta property="og:description" content="Static-teacher Asymmetric Latent Training · 两阶段解耦 · 无 EMA · 无 SIGReg · 无 stop-gradient  JEPA 的训练目标里藏着一个「偷懒的完美解」：编码器对所有输入都输出同一个常量，预测误差就能归零。围绕这个坍缩问题，业界堆了一整套补丁——EMA 动量教师、stop-gradient、SIGReg 正则——它们都有效，但都">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://mirror-ghost.netlify.app/images/header.jpg">
+<meta property="article:published_time" content="2026-12-18T02:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-18T04:47:08.189Z">
+<meta property="article:author" content="镜中的幽灵">
+<meta property="article:tag" content="JEPA">
+<meta property="article:tag" content="世界模型">
+<meta property="article:tag" content="自监督学习">
+<meta property="article:tag" content="表征学习">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://mirror-ghost.netlify.app/images/header.jpg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "SALT：用静态教师锚定表征",
+  "url": "https://mirror-ghost.netlify.app/2026/12/18/SALT-%E7%94%A8%E9%9D%99%E6%80%81%E6%95%99%E5%B8%88%E9%94%9A%E5%AE%9A%E8%A1%A8%E5%BE%81/",
+  "image": "https://mirror-ghost.netlify.app/images/header.jpg",
+  "datePublished": "2026-12-18T02:00:00.000Z",
+  "dateModified": "2026-12-18T04:47:08.189Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "镜中的幽灵",
+      "url": "https://mirror-ghost.netlify.app/"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://mirror-ghost.netlify.app/2026/12/18/SALT-%E7%94%A8%E9%9D%99%E6%80%81%E6%95%99%E5%B8%88%E9%94%9A%E5%AE%9A%E8%A1%A8%E5%BE%81/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.5.1"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.12.0/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'SALT：用静态教师锚定表征',
+  isHighlightShrink: false,
+  isToc: false,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/css/strata-report.css"><link rel="stylesheet" href="/css/salt-report.css"><meta name="generator" content="Hexo 8.1.0"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/images/header.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">20</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">23</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">4</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">镜中的幽灵小站</span></a><a class="nav-page-title" href="/"><span class="site-name">SALT：用静态教师锚定表征</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">SALT：用静态教师锚定表征</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-18T02:00:00.000Z" title="发表于 2026-12-18 10:00:00">2026-12-18</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-18T04:47:08.189Z" title="更新于 2026-12-18 12:47:08">2026-12-18</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/AI/">AI</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout hide-aside" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><div class="salt-meta"><code>Static-teacher Asymmetric Latent Training</code> · 两阶段解耦 · 无 EMA · 无 SIGReg · 无 stop-gradient</div>
+
+<p>JEPA 的训练目标里藏着一个「偷懒的完美解」：编码器对所有输入都输出同一个常量，预测误差就能归零。围绕这个坍缩问题，业界堆了一整套补丁——EMA 动量教师、stop-gradient、SIGReg 正则——它们都有效，但都属于<strong>经验性修补</strong>，对超参敏感、训练脆弱。</p>
+<p>SALT 换了个思路：与其在架构上跟坍缩搏斗，不如<strong>换一个根本不会坍缩的信号来提供目标</strong>。像素重建天生抗坍缩，因为常量表征还原不出多样化的真实图像。</p>
+<span id="more"></span>
+
+<h2 id="一、问题：预测损失可以被「常量」骗过"><a href="#一、问题：预测损失可以被「常量」骗过" class="headerlink" title="一、问题：预测损失可以被「常量」骗过"></a>一、问题：预测损失可以被「常量」骗过</h2><p>在表征空间做预测（JEPA 范式）时，损失函数只关心「预测的特征」和「目标的特征」像不像，它并不关心这些特征本身有没有信息量。于是编码器很快会发现：把所有输入都映射成同一个向量，预测任务瞬间「满分毕业」。</p>
+<table>
+<thead>
+<tr>
+<th>传统解法</th>
+<th>作用方式</th>
+<th>代价</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>EMA 动量教师</td>
+<td>让目标缓慢移动，避免瞬间共谋</td>
+<td>动量系数难调，目标持续漂移</td>
+</tr>
+<tr>
+<td>stop-gradient</td>
+<td>截断目标分支梯度</td>
+<td>只压制、不解决，仍需其他手段配合</td>
+</tr>
+<tr>
+<td>SIGReg 等正则</td>
+<td>强行约束表征分布</td>
+<td>引入额外超参，与主损失相互拉扯</td>
+</tr>
+</tbody></table>
+<p>这些手段的共同点是：<strong>它们都在试图阻止编码器变懒，而没有给它一个「必须认真看输入」的理由</strong>。</p>
+<h2 id="二、方案：把训练拆成两个阶段"><a href="#二、方案：把训练拆成两个阶段" class="headerlink" title="二、方案：把训练拆成两个阶段"></a>二、方案：把训练拆成两个阶段</h2><p>SALT 的核心是阶段解耦，两个阶段各解决一件事。</p>
+<p><strong>阶段一：训练静态教师。</strong> 训练一个「编码器 + 解码器」，目标是像素重建。重建任务逼着编码器保留输入信息，因此它不会坍缩。训练完成后把编码器冻结，它就成了<strong>静态教师</strong>。</p>
+<p><strong>阶段二：训练学生。</strong> 冻结教师，训练「学生编码器 + 预测器」，目标是让学生预测出教师对被遮挡区域给出的特征。此时目标由冻结的模型产出，全程恒定不变，学生和预测器根本没有「共谋」的空间。</p>
+<figure class="salt-figure">
+<p class="salt-fig-title is-teach">阶段一 · 像素重建（训练教师）</p>
+<svg viewBox="0 0 900 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="阶段一：用像素重建训练编码器与解码器">
+<defs><marker id="salt-a1" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path class="eh" d="M0,0 L0,6 L7,3 z"/></marker></defs>
+<rect class="n" x="20" y="62" width="100" height="56" rx="9"/>
+<text class="t" x="70" y="86" text-anchor="middle" font-size="13">图像 x</text>
+<text class="t-soft" x="70" y="104" text-anchor="middle" font-size="11">像素空间</text>
+<line class="e" x1="120" y1="90" x2="158" y2="90" marker-end="url(#salt-a1)"/>
+<rect class="n-teach" x="165" y="62" width="130" height="56" rx="9"/>
+<text class="t-teach" x="230" y="86" text-anchor="middle" font-size="13">编码器 θ</text>
+<text class="t-teach" x="230" y="104" text-anchor="middle" font-size="11">编码 → 表征</text>
+<line class="e" x1="295" y1="90" x2="333" y2="90" marker-end="url(#salt-a1)"/>
+<rect class="n-teach" x="340" y="62" width="90" height="56" rx="9"/>
+<text class="t-teach" x="385" y="86" text-anchor="middle" font-size="13">z</text>
+<text class="t-teach" x="385" y="104" text-anchor="middle" font-size="11">表征</text>
+<line class="e" x1="430" y1="90" x2="468" y2="90" marker-end="url(#salt-a1)"/>
+<rect class="n" x="475" y="62" width="130" height="56" rx="9"/>
+<text class="t" x="540" y="86" text-anchor="middle" font-size="13">解码器 ψ</text>
+<text class="t-soft" x="540" y="104" text-anchor="middle" font-size="11">还原像素</text>
+<line class="e" x1="605" y1="90" x2="643" y2="90" marker-end="url(#salt-a1)"/>
+<rect class="n" x="650" y="62" width="100" height="56" rx="9"/>
+<text class="t" x="700" y="86" text-anchor="middle" font-size="13">x̂ 重建</text>
+<text class="t-soft" x="700" y="104" text-anchor="middle" font-size="11">低精度亦可</text>
+<line class="e" x1="700" y1="118" x2="700" y2="150" marker-end="url(#salt-a1)"/>
+<path class="e" d="M70,118 L70,185 L614,185" marker-end="url(#salt-a1)"/>
+<rect class="n-loss" x="620" y="160" width="160" height="50" rx="9"/>
+<text class="t-loss" x="700" y="183" text-anchor="middle" font-size="13">MSE(x̂, x)</text>
+<text class="t-loss" x="700" y="199" text-anchor="middle" font-size="11">像素锚点 → 不坍缩</text>
+</svg>
+<figcaption>阶段一：像素重建目标使编码器无法输出常量，天然免疫坍缩</figcaption>
+</figure>
+
+<figure class="salt-figure">
+<p class="salt-fig-title is-stu">阶段二 · 表征预测（学生训练，教师冻结）</p>
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="阶段二：学生编码器在表征空间预测冻结教师给出的目标">
+<defs><marker id="salt-a2" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path class="eh" d="M0,0 L0,6 L7,3 z"/></marker></defs>
+<text class="t-stu" x="75" y="26" text-anchor="middle" font-size="11">可训练分支</text>
+<rect class="n" x="20" y="42" width="110" height="56" rx="9"/>
+<text class="t" x="75" y="66" text-anchor="middle" font-size="12.5">上下文 patch</text>
+<text class="t-soft" x="75" y="84" text-anchor="middle" font-size="11">可见区域</text>
+<line class="e" x1="130" y1="70" x2="158" y2="70" marker-end="url(#salt-a2)"/>
+<rect class="n-stu" x="165" y="42" width="130" height="56" rx="9"/>
+<text class="t-stu" x="230" y="66" text-anchor="middle" font-size="12.5">学生编码器</text>
+<text class="t-stu" x="230" y="84" text-anchor="middle" font-size="11">学习表征</text>
+<line class="e" x1="295" y1="70" x2="323" y2="70" marker-end="url(#salt-a2)"/>
+<rect class="n" x="330" y="42" width="120" height="56" rx="9"/>
+<text class="t" x="390" y="66" text-anchor="middle" font-size="12.5">预测器</text>
+<text class="t-soft" x="390" y="84" text-anchor="middle" font-size="11">在表征空间预测</text>
+<line class="e" x1="450" y1="70" x2="483" y2="70" marker-end="url(#salt-a2)"/>
+<rect class="n-stu" x="490" y="42" width="90" height="56" rx="9"/>
+<text class="t-stu" x="535" y="66" text-anchor="middle" font-size="13">ẑ</text>
+<text class="t-stu" x="535" y="84" text-anchor="middle" font-size="11">预测表征</text>
+<text class="t-teach" x="75" y="188" text-anchor="middle" font-size="11">冻结目标分支</text>
+<rect class="n" x="20" y="202" width="110" height="56" rx="9"/>
+<text class="t" x="75" y="226" text-anchor="middle" font-size="12.5">目标 patch</text>
+<text class="t-soft" x="75" y="244" text-anchor="middle" font-size="11">被遮挡区域</text>
+<line class="e" x1="130" y1="230" x2="158" y2="230" marker-end="url(#salt-a2)"/>
+<rect class="n-teach" x="165" y="202" width="130" height="56" rx="9" stroke-dasharray="5 3"/>
+<text class="t-teach" x="230" y="226" text-anchor="middle" font-size="12.5">冻结教师</text>
+<text class="t-teach" x="230" y="244" text-anchor="middle" font-size="11">阶段一产物</text>
+<line class="e" x1="295" y1="230" x2="323" y2="230" marker-end="url(#salt-a2)"/>
+<rect class="n-teach" x="330" y="202" width="90" height="56" rx="9"/>
+<text class="t-teach" x="375" y="226" text-anchor="middle" font-size="13">zₜ</text>
+<text class="t-teach" x="375" y="244" text-anchor="middle" font-size="11">目标表征</text>
+<rect class="n-loss" x="660" y="125" width="150" height="56" rx="9"/>
+<text class="t-loss" x="735" y="150" text-anchor="middle" font-size="13">MSE(ẑ, zₜ)</text>
+<text class="t-loss" x="735" y="168" text-anchor="middle" font-size="11">仅更新学生与预测器</text>
+<path class="e" d="M580,70 L735,70 L735,121" marker-end="url(#salt-a2)"/>
+<path class="e" d="M420,230 L735,230 L735,185" marker-end="url(#salt-a2)"/>
+</svg>
+<figcaption>阶段二：目标由冻结教师提供，恒定不变 → 无需 EMA / stop-gradient / 正则项</figcaption>
+</figure>
+
+<h2 id="三、最小实现"><a href="#三、最小实现" class="headerlink" title="三、最小实现"></a>三、最小实现</h2><p>整个方法没有隐藏的工程技巧，伪代码基本就是完整实现：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># ---------- 阶段一：训练静态教师（像素重建） ----------</span></span><br><span class="line">teacher = Encoder()      <span class="comment"># 最终要保留的表征模型</span></span><br><span class="line">decoder = Decoder()</span><br><span class="line"></span><br><span class="line"><span class="keyword">for</span> x <span class="keyword">in</span> dataloader:                 <span class="comment"># x: 图像 / 视频帧 patch</span></span><br><span class="line">    z    = teacher(x)</span><br><span class="line">    xhat = decoder(z)</span><br><span class="line">    loss = mse(xhat, x)              <span class="comment"># ← 像素锚点：常量 z 无法重建</span></span><br><span class="line">    loss.backward()</span><br><span class="line">    opt.step()</span><br><span class="line"></span><br><span class="line">freeze(teacher)                      <span class="comment"># 冻结，作为「静态教师」</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># ---------- 阶段二：训练学生（表征空间预测） ----------</span></span><br><span class="line">student   = Encoder()</span><br><span class="line">predictor = Predictor()</span><br><span class="line"></span><br><span class="line"><span class="keyword">for</span> x, mask <span class="keyword">in</span> dataloader:</span><br><span class="line">    ctx = x[visible(mask)]</span><br><span class="line">    tgt = x[hidden(mask)]</span><br><span class="line"></span><br><span class="line">    s    = student(ctx)</span><br><span class="line">    zhat = predictor(s)              <span class="comment"># 在表征空间预测</span></span><br><span class="line"></span><br><span class="line">    <span class="keyword">with</span> no_grad():</span><br><span class="line">        zt = teacher(tgt)            <span class="comment"># ← 恒定目标，无法共谋</span></span><br><span class="line"></span><br><span class="line">    loss = mse(zhat, zt)</span><br><span class="line">    loss.backward()</span><br><span class="line">    opt.step()</span><br></pre></td></tr></table></figure>
+
+<p>实现上唯一需要留意的是阶段一的教师容量：它不需要很强的重建质量，低精度重建就足够提供可靠的锚点。</p>
+<h2 id="四、三个关键设计点"><a href="#四、三个关键设计点" class="headerlink" title="四、三个关键设计点"></a>四、三个关键设计点</h2><div class="salt-pillars">
+<div class="salt-pillar"><h4>像素锚点</h4><p>低精度重建即可。目标不是高保真生成，而是保证编码器「无法忽略输入」。</p></div>
+<div class="salt-pillar"><h4>静态目标</h4><p>教师冻结后，目标表征在训练全程恒定，编码器与预测器失去共谋空间。</p></div>
+<div class="salt-pillar"><h4>零防坍缩补丁</h4><p>不需要 EMA、stop-gradient、SIGReg，超参大幅减少，训练更稳。</p></div>
+</div>
+
+<div class="note info flat"><p><strong>为什么「像素重建」能替代正则项</strong></p>
+<p>坍缩的本质是「目标没有信息量」。像素重建把目标拉回原始输入：无论表征多低维，只要解码器还得还原出多样化图像，表征就不可能退化成常量。这是一个<strong>结构性保证</strong>，而不是靠超参维持的平衡。</p>
+</div>
+
+<h2 id="五、实测效果"><a href="#五、实测效果" class="headerlink" title="五、实测效果"></a>五、实测效果</h2><figure class="salt-figure">
+<p class="salt-fig-title">机器人世界模型规划成功率（Franka，1B 参数）</p>
+<div class="salt-bar-row"><span class="salt-bar-label">SALT</span><span class="salt-bar-track"><i class="salt-bar-fill" style="width:89%">89%</i></span></div>
+<div class="salt-bar-row"><span class="salt-bar-label">V-JEPA 2</span><span class="salt-bar-track"><i class="salt-bar-fill is-dim" style="width:66%">66%</i></span></div>
+<p class="salt-bar-note">动作预测分数 +23% · 末端执行器误差 −33%</p>
+</figure>
+
+<div class="salt-table-wrap">
+<table class="salt-table">
+<thead>
+<tr><th>维度</th><th>SALT</th><th>传统 JEPA</th></tr>
+</thead>
+<tbody>
+<tr><td>防坍缩机制</td><td>像素锚点（外部）</td><td>EMA / stop-grad / 正则</td></tr>
+<tr><td>训练阶段</td><td>两阶段解耦</td><td>单阶段联合</td></tr>
+<tr><td>目标稳定性</td><td>恒定（冻结教师）</td><td>动态漂移</td></tr>
+<tr><td>超参敏感度</td><td>低</td><td>高</td></tr>
+<tr><td>模型选择指标</td><td>学生损失与下游准确率 R²=0.951</td><td>损失无信息量</td></tr>
+<tr><td>缩放效率</td><td>帕累托前沿更优</td><td>受 EMA 拖累</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>最后一行值得单独说明：由于目标恒定且有信息量，学生损失与下游准确率之间出现了稳定的相关性（R²&#x3D;0.951），这意味着<strong>训练损失本身就可以当作模型选择指标</strong>；而在传统 JEPA 里，损失曲线几乎无法用来判断模型好坏。</p>
+<h2 id="六、一句话总结"><a href="#六、一句话总结" class="headerlink" title="六、一句话总结"></a>六、一句话总结</h2><div class="salt-summary">
+<p><strong>用像素重建训练一个不会坍缩的编码器并冻结它，再让学生编码器在表征空间去预测这个恒定教师给出的目标。</strong></p>
+<p>坍缩问题从「设计精巧的防坍缩架构」转为「引入一个天然可靠的外部锚点」。</p>
+</div>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://mirror-ghost.netlify.app/">镜中的幽灵</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://mirror-ghost.netlify.app/2026/12/18/SALT-%E7%94%A8%E9%9D%99%E6%80%81%E6%95%99%E5%B8%88%E9%94%9A%E5%AE%9A%E8%A1%A8%E5%BE%81/">https://mirror-ghost.netlify.app/2026/12/18/SALT-用静态教师锚定表征/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://mirror-ghost.netlify.app" target="_blank">镜中的幽灵小站</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/JEPA/">JEPA</a><a class="post-meta__tags" href="/tags/%E8%87%AA%E7%9B%91%E7%9D%A3%E5%AD%A6%E4%B9%A0/">自监督学习</a><a class="post-meta__tags" href="/tags/%E8%A1%A8%E5%BE%81%E5%AD%A6%E4%B9%A0/">表征学习</a><a class="post-meta__tags" href="/tags/%E4%B8%96%E7%95%8C%E6%A8%A1%E5%9E%8B/">世界模型</a></div><div class="post-share"><div class="social-share" data-image="/images/header.jpg" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related full-width" href="/2026/11/25/Strata%E6%A8%A1%E5%9E%8B%E4%B8%8E%E9%85%8D%E7%BD%AE%E8%AF%84%E5%88%86%E6%8A%A5%E5%91%8A/" title="Strata 本地部署：模型 × 配置 兼容性、速度与能力评分报告"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">Strata 本地部署：模型 × 配置 兼容性、速度与能力评分报告</div></div><div class="info-2"><div class="info-item-1">引擎基线 Niko1221/Strata v0.2.21（engine 0.1.67，2026-11-25）；Qwen4 部分基于 v0.2.26–v0.2.28（q4-lite 0.1.74，2026-12-04 起） · 覆盖 5 个模型族 / 24 个量化包 / 70 条配置记录 · 数据截止 2026-12-07  Strata 能不能跑某个模型、跑起来多快、跑出来的东西够不够聪明，是三个独立的问题，混在一起看很容易选错量化档。下面把它们拆成三张可筛选的表：①兼容性矩阵（配置能不能跑）②速度表（跑起来多快）③能力分（跑出来的东西多聪明）。三张表都能按显存、内存、模型族、平台组合过滤，图表随筛选联动重算。      5当前在支持列表内的模型族   1已被移出支持列表（DeepSeek V4.1-Flash）   6 GBQwen4-35B-A3B 的最低显存门槛   88.5Qwen4-35B-A3B 的最高能力分（Ultra 档）   347Qwen4 Compact 在 RTX 5090 上的 tok/s   一、先明确：Strata 现在到底支持哪些模型这是最容易踩坑...</div></div></div></a></nav></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By 镜中的幽灵</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.0</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.5.1</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.1"></script><script src="/js/main.js?v=5.5.1"></script><div class="js-pjax"></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
